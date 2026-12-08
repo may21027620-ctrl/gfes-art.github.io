@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光復國小學生作品典藏</title>
+<meta name="description" content="光復國小六年級藝術課學生作品數位典藏：校園植物寫生、2027 月曆小卡，依學年度、單元、班級整理。">
+<meta property="og:title" content="光復國小學生作品典藏">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://may21027620-ctrl.github.io/gfes-art.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://may21027620-ctrl.github.io/gfes-art.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%231f5a3d%22/%3E%3Cpath d=%22M20 30c-2-9 3-15 11-16-1 8-5 14-11 16Zm0 0c0-6-4-10-10-10 0 6 4 10 10 10Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<meta property="og:description" content="六年級藝術課作品線上展覽：校園植物心情小卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;700&display=swap">
+<style>
+/* VOICE calm, careful, a school's archive room
+   IDEA a herbarium cabinet: year = cabinet, unit = drawer, class = folder, each work a numbered specimen sheet
+   PICTURE the students' own works laid out like specimens; the cabinet front on the home page
+   COLOUR paper white, ink, one deep leaf green; night = green-black
+   TYPE LXGW WenKai TC titles & student text, Noto Sans TC interface, Quicksand numbers
+   LAYOUT cabinet bar, breadcrumb, drawers, specimen grid, sheet with cards + side panel */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101613);--paper:light-dark(#fff,#17201b);--ink:light-dark(#1b1f1c,#e9eee9);--mute:light-dark(#5b625d,#a9b3ac);--line:light-dark(#dfe3dd,#2c3832);--leaf:light-dark(#1f5a3d,#8fd0a8);--leafbg:light-dark(#e7f0e9,#1e2d25);--warn:light-dark(#8a4b10,#f0b87a);--warnbg:light-dark(#fbefe1,#33261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'LXGW WenKai TC','Noto Sans TC',serif;line-height:1.15;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:18px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand h1{font-size:clamp(22px,3vw,30px)}
+.brand small{display:block;color:var(--mute);font-size:13px;font-family:'Noto Sans TC',sans-serif}
+.mode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--leafbg);color:var(--leaf)}
+.pill.t{background:var(--leaf);color:var(--paper)}
+.sw{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.crumb{padding:12px max(5vw,16px) 0;max-width:1340px;margin:0 auto;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
+.crumb a{text-decoration:none}
+</style>
+<header class="top">
+<a class="brand" href="#home"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 17h34M3 27h34" stroke="currentColor" stroke-width="2"/><path d="M20 15c-1-5 2-8 6-8-1 4-3 7-6 8Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z" fill="var(--leaf)"/><path d="M17 22h6M17 32h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h1>學生作品典藏</h1><small>光復國小 · 六年級藝術課</small></div></a>
+<div class="mode"><span class="pill" id="who">線上展覽</span><button class="sw" id="pre" type="button" hidden>以展覽模式預覽</button></div>
+</header>
+<nav class="crumb" id="crumb" aria-label="目前位置"></nav>
+
+<style>
+.band{padding:18px max(5vw,16px) 56px;max-width:1340px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-bottom:28px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h2{font-size:clamp(32px,4.4vw,48px)}
+.hero p{color:var(--mute);max-width:36em}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mosaic div{aspect-ratio:217/162;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:contain}
+.sec{font-size:24px;margin:8px 0 12px}
+.drawers{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.drawer{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink)}
+.drawer h3{font-size:22px}
+.drawer p{margin:0;font-size:14px;color:var(--mute)}
+.drawer .meta{display:flex;gap:12px;font-size:13px;color:var(--leaf);font-weight:700}
+.drawer.soon{border-style:dashed;color:var(--mute);justify-content:center;min-height:150px}
+</style>
+<main id="v-home" class="band" hidden></main>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--paper)}
+.chip small{font-weight:500;opacity:.75;margin-left:4px;font-family:Quicksand,sans-serif}
+.chip:disabled{opacity:.45;cursor:default}
+.field{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.field input,.field select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px;font-size:16px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.spec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.spec:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.pic{aspect-ratio:217/162;border-radius:8px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain}
+.spec .t{font-family:'LXGW WenKai TC',serif;font-size:19px;font-weight:700;line-height:1.25}
+.spec .m{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--leafbg);color:var(--leaf)}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+.tag.off{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 16px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--leaf);background:var(--leaf);color:var(--paper);cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:transparent;color:var(--leaf)}
+</style>
+<main id="v-unit" class="band" hidden></main>
+
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.cards{display:flex;flex-wrap:wrap;gap:18px}
+.cw{width:calc(261px*var(--k));height:calc(355px*var(--k));--k:1.25}
+.cw>.card{transform:scale(var(--k));transform-origin:0 0}
+@media(max-width:600px){.cw{--k:1.05}}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.side h2{font-size:30px}
+.dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.dl dt{color:var(--mute)}.dl dd{margin:0;font-family:'LXGW WenKai TC',serif;font-size:17px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+.tz{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.tz h3{font-size:18px;font-family:'Noto Sans TC',sans-serif}
+.rr{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:8px}.rr span{font-size:14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-family:Quicksand,sans-serif;font-weight:700}
+.dots button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--paper)}
+.total{display:flex;align-items:baseline;gap:8px;font-family:Quicksand,sans-serif}.total b{font-size:40px;color:var(--leaf)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical}
+.save{font-size:13px;color:var(--mute)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.tog button{min-width:96px}
+.pn{display:flex;gap:8px}.pn a{flex:1;justify-content:center}
+.port{display:flex;flex-direction:column;gap:22px}
+.yr{font-size:22px}
+</style>
+<main id="v-work" class="band" hidden></main>
+<main id="v-person" class="band" hidden></main>
+
+<style>
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;background:var(--bg)}
+td.n{text-align:right;font-family:Quicksand,sans-serif;font-weight:700;white-space:nowrap}
+.hw{font-family:'LXGW WenKai TC',serif}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<main id="v-table" class="band" hidden></main>
+<style>
+.stmt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin:4px 0 22px;padding:22px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+@media(max-width:820px){.stmt{grid-template-columns:minmax(0,1fr)}}
+.stmt .q p{margin:0 0 10px;font-family:'LXGW WenKai TC',serif;font-size:17px;line-height:1.85}
+.stmt .q p:last-child{margin:0;color:var(--leaf)}
+.ey{font-size:12px;letter-spacing:.18em;color:var(--leaf);font-weight:700;margin-bottom:8px}
+.facts{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 12px;margin:0;font-size:14px;align-content:start}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.vt{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.hall{display:flex;flex-direction:column;gap:30px}
+.mh2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.mh2 b{font:700 40px/1 Quicksand,sans-serif;color:var(--leaf)}.mh2 span{font:700 13px Quicksand,sans-serif;letter-spacing:.2em;color:var(--mute)}.mh2 small{margin-left:auto;color:var(--mute);font-size:13px}
+.lab{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);font-size:14px}
+.lab .lt{font-family:'LXGW WenKai TC',serif;font-size:20px;font-weight:700;margin:2px 0 8px}
+.lab dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;margin:0}.lab dt{color:var(--mute)}.lab dd{margin:0}
+.acc{font:700 12px Quicksand,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.star{color:light-dark(#9a6a00,#e8c060)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:30px}
+.ss{position:fixed;inset:0;z-index:50;background:#0d110f;color:#eef2ee;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:3vh 4vw}
+.ss .st{display:flex;align-items:center;justify-content:center;gap:4vw;min-height:0}
+.ss .art{background:#fff;border-radius:6px;height:min(70vh,52vw);aspect-ratio:217/162;max-width:100%;display:flex;padding:1.5%}
+.ss .art img{width:100%;height:100%;object-fit:contain}
+.ss .cap2{max-width:26em}
+.ss .cap2 .m1{font:700 15px Quicksand,sans-serif;letter-spacing:.2em;color:#8fd0a8}
+.ss .cap2 h3{font-size:clamp(28px,3.6vw,52px);margin:8px 0 12px}
+.ss .cap2 p{margin:0;color:#b9c4bd;font-size:clamp(14px,1.3vw,18px)}
+.ss .cap2 .sn{font-family:'LXGW WenKai TC',serif;color:#eef2ee;margin-top:14px;font-size:clamp(16px,1.5vw,21px);line-height:1.8}
+@media(max-width:800px){.ss .st{flex-direction:column}.ss .art{height:auto;width:100%}}
+.ss .ctl{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.ss .ctl button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid #3a4a41;background:#17201b;color:#eef2ee;cursor:pointer}
+.ss .ctl span{font:700 14px Quicksand,sans-serif;color:#a9b3ac;min-width:5em;text-align:center}
+.ss .pg{flex-basis:100%;height:3px;background:#2c3832;border-radius:3px;overflow:hidden;max-width:400px}.ss .pg i{display:block;height:100%;background:#8fd0a8;width:0}
+.foot{border-top:1px solid var(--line);margin-top:20px;padding:26px max(5vw,16px) 40px;background:var(--paper);font-size:13px;color:var(--mute)}
+.foot div{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.foot b{display:block;color:var(--ink);margin-bottom:4px;font-size:14px}.foot p{margin:0}
+</style>
+<footer class="foot"><div><p><b>光復國小學生作品典藏</b>光復國小六年級藝術課的歷年作品，依學年度、單元、班級整理。</p>
+<p><b>著作權</b>每件作品的著作權屬於創作的學生。歡迎分享本頁連結；如要轉載、印製或使用作品圖像，請先取得學校同意。</p>
+<p><b>隱私</b>展出作品由老師挑選公開；學生姓名中間字已遮蔽，網站不顯示學號、帳號或成績。</p></div></footer>
+
+<style>
+.card{width:261px;height:355px;padding:22px;background:#fff;color:#1a1a1a;font-family:'Noto Sans TC',sans-serif;display:flex;flex-direction:column;gap:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.08);border-radius:4px}
+.card .hd{display:flex;align-items:center;gap:8px;height:46px}
+.av{flex:0 0 46px;width:46px;height:46px;border-radius:999px;border:1.5px solid #1a1a1a;padding:3px;display:flex}
+.av span{flex:1;border-radius:999px;border:1px dashed #8a8a8a}.av img{width:37px;height:37px;border-radius:999px;object-fit:cover}
+.hn{flex:1;display:flex;flex-direction:column;gap:1px}
+.hn b{font-family:'LXGW WenKai TC',serif;font-size:13px;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden}
+.hn small{font-size:9.5px;color:#555;white-space:nowrap}
+.no{font:700 11px Quicksand,sans-serif}
+.fr{height:162px;border:1px solid #1a1a1a;border-radius:8px;position:relative;overflow:hidden}
+.fr img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain}
+.fr i{position:absolute;top:7px;right:8px;border:1px solid #1a1a1a;border-radius:999px;padding:1px 6px;font:700 9.5px Quicksand,sans-serif;background:#fff}
+.ic{display:flex;justify-content:space-between;height:20px;align-items:center}.ic div{display:flex;gap:10px}
+.ln{display:flex;align-items:baseline;gap:4px;font-size:10px;height:15px;white-space:nowrap;overflow:hidden}
+.ln .h{font-family:'LXGW WenKai TC',serif;font-size:12.5px;font-weight:700}
+.ln.tg{color:#444}.ln.tg .h{font-weight:400;font-size:12px}
+.ln.tg2 .h{flex:1}.spec .t.nt{color:var(--mute);font-weight:400}
+.cb .mh{display:flex;justify-content:space-between;align-items:baseline;height:20px}
+.cb .mh b{font:700 18px Quicksand,sans-serif}.cb .mh span{font:700 10px Quicksand,sans-serif;letter-spacing:.14em}
+.cal{border:1px solid #1a1a1a;border-radius:10px;padding:4px 6px 5px}
+.cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal .w{font-size:10px;font-weight:700;line-height:16px}
+.cal .d{height:18px;display:flex;align-items:center;justify-content:center}
+.cal .d span{width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:700 13px Quicksand,sans-serif}
+.cal .d .ho{border:1.3px solid #1a1a1a}
+.cal .hl{display:flex;justify-content:center;gap:4px;align-items:center;font-size:9.5px;margin-top:3px;white-space:nowrap}
+.msg{position:relative;padding:12px 2px 0 18px}
+.msg:before{content:'“';position:absolute;left:0;top:-2px;font:700 30px/1 Quicksand,sans-serif;color:#b5b5b5}
+.msg p{margin:0;font-family:'LXGW WenKai TC',serif;font-size:13.5px;line-height:1.75;letter-spacing:.04em}
+.msg p.ph{color:#9a9a9a;font-size:12px}
+.fd{margin-top:auto;display:flex;flex-direction:column;gap:5px}.fd hr{width:28px;border:0;border-top:1px solid #1a1a1a;margin:0}
+.fd p{margin:0;font-family:'LXGW WenKai TC',serif;font-size:12px}
+</style>
+
+<script>
+{
+const EN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const HOL={1:[1],2:[4,5,6,7,8,9,10,28],3:[1],4:[4,5,6,30],5:[1],6:[9],9:[15,28],10:[10,11,25],12:[24,25,31]};
+const HNOTE={1:'1 元旦',2:'4–10 春節 · 28 和平紀念日',3:'1 和平紀念日補假',4:'4 兒童節 · 5 清明節 · 6、30 補假',5:'1 勞動節',6:'9 端午節',9:'15 中秋節 · 28 教師節',10:'10 國慶日 · 11 補假 · 25 光復節',12:'24 補假 · 25 行憲紀念日 · 31 補假'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const rr=()=>{const a=document.activeElement;if(a&&(a.matches('input,textarea')||a.closest('.side')))return;route()};
+let A=null,W=[],db=null,isT=false,preview=false,PUB={},STAR={},G={},NAMES={},NOTES={},saveT={},cls=0,mon=0,hall=false;
+const MED='鉛筆、代針筆',acc=w=>`GFES-${w.year}-${unitOf(w.year,w.unit)?.code||w.unit.toUpperCase()}-${w.handle}`;
+const T=()=>isT&&!preview;
+const yearOf=id=>A.years.find(y=>y.id===id),unitOf=(y,u)=>yearOf(y)?.units.find(x=>x.id===u);
+const clsName=(y,c)=>{const p=yearOf(y)?.classes.find(k=>k[0]===c);return p?'六'+p[1]:String(c)};
+const isPub=w=>PUB[w.id]!==undefined?PUB[w.id]:!!w.pub;
+const visible=()=>T()?W:W.filter(isPub);
+const nameOf=w=>T()&&NAMES[w.id]?NAMES[w.id]:w.nm;
+const heart='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C6 15.5 3 12.6 3 9.2 3 6.6 5 4.6 7.6 4.6c1.8 0 3.4 1 4.4 2.4 1-1.4 2.6-2.4 4.4-2.4C19 4.6 21 6.6 21 9.2c0 3.4-3 6.3-9 10.8Z"/></svg>';
+const icons=heart+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.6-6.9A8.4 8.4 0 0 1 20.5 11.5Z"/><path d="M20.5 20.5l-2.6-3.2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7Z"/></svg>';
+const mark='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5V3Z"/></svg>';
+const badge='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.2l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1 1.1-2.8 3 .4Z" fill="none" stroke="#1a1a1a" stroke-width="1.6"/><path d="M7.8 12.2l2.8 2.8 5.6-5.8" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const isTag=w=>w.fmt==='tag';
+const tagTxt=w=>isTag(w)?(w.tags||[]).map(t=>'#'+t).join(' '):(w.emotion?'#'+w.emotion:'');
+const needMsg=w=>!isTag(w)&&!w.sentence;
+const ttl=w=>w.title||'（未命名）';
+function front(w){
+  return `<div class="card" role="img" aria-label="${esc(w.title)} 小卡正面"><div class="hd"><span class="av">${w.avatar?`<img src="${esc(w.avatar)}" alt="">`:'<span></span>'}</span>
+<div class="hn"><b>@${esc(w.handle)} ${esc(nameOf(w))}${badge}</b><small>2027 光復國小校園植物圖鑑</small></div><span class="no">No.${pad(w.month)}</span></div>
+<div class="fr"><img src="${esc(w.draw)}" alt=""><i>${w.month} / 12</i></div><div class="ic"><div>${icons}</div>${mark}</div>
+${w.likes?`<div class="ln"><span class="h">${esc(w.likes)}</span> 個讚</div>`:''}
+<div class="ln"><b>${w.month}月 ${EN[w.month-1]}</b><span>作品名稱：</span><span class="h">${esc(w.title)}</span></div>
+${isTag(w)?`<div class="ln tg tg2">${[0,1].map(i=>`<span>#</span><span class="h">${esc((w.tags||[])[i]||'')||'　'}</span>`).join('')}</div>`:`<div class="ln tg"><span>#</span><span class="h">${esc(w.emotion)||'　'}</span></div>`}</div>`;
+}
+function back(w){
+  const m=w.month-1,f=new Date(2027,m,1).getDay(),n=new Date(2027,m+1,0).getDate(),h=HOL[w.month]||[];
+  let c='';for(let i=0;i<f;i++)c+='<div class="d"></div>';for(let d=1;d<=n;d++)c+=`<div class="d"><span class="${h.includes(d)?'ho':''}">${d}</span></div>`;
+  return `<div class="card cb" role="img" aria-label="${esc(w.title)} 小卡背面"><div class="mh"><div><b>${w.month}</b> <small style="font-size:12px;font-weight:700">月</small> <span>${EN[m]} · 2027</span></div><span>No.${pad(w.month)}</span></div>
+<div class="cal"><div class="g">${'日一二三四五六'.split('').map(x=>`<div class="w">${x}</div>`).join('')}${c}</div>${HNOTE[w.month]?`<div class="hl"><span style="width:9px;height:9px;border-radius:9px;border:1.3px solid #1a1a1a"></span>${HNOTE[w.month]}</div>`:''}</div>
+<div class="msg">${w.sentence?`<p>${esc(w.sentence)}</p>`:isTag(w)?(w.title?`<p>${esc(w.title)}</p>`:''):'<p class="ph">留言待補</p>'}</div>${w.friend?`<div class="fd"><hr><p>♡ ${esc(w.friend)}</p></div>`:''}</div>`;
+}
+const rub=w=>unitOf(w.year,w.unit)?.rubric||[];
+const total=(w,g)=>g?rub(w).reduce((t,[k])=>t+(+g[k]||0),0):0;
+const graded=(w,g)=>g&&rub(w).some(([k])=>g[k]);
+function spec(w){
+  return `<a class="spec" href="#w-${esc(w.id)}"><div class="pic"><img src="${esc(w.draw)}" alt="${esc(w.title)}" loading="lazy"></div><div class="t${w.title?'':' nt'}">${STAR[w.id]&&isPub(w)?'<span class="star" aria-label="策展精選">★ </span>':''}${esc(ttl(w))}</div>
+<div class="m"><span>${clsName(w.year,w.cls)} ${w.seat} 號 ${esc(nameOf(w))}</span></div>
+<div class="tags">${isTag(w)?(w.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join(''):w.emotion?`<span class="tag">#${esc(w.emotion)}</span>`:''}${T()?`${isPub(w)?'':'<span class="tag off">未公開</span>'}${needMsg(w)?'<span class="tag w">留言待補</span>':''}${!w.title?'<span class="tag w">名稱待補</span>':''}${NOTES[w.id]?'<span class="tag w">需要確認</span>':''}${graded(w,G[w.id])?`<span class="tag">${total(w,G[w.id])} 分</span>`:''}`:''}</div></a>`;
+}
+function crumb(parts){$('crumb').innerHTML=[['典藏首頁','#home'],...parts].map(([t,h],i,a)=>i<a.length-1?`<a href="${h}">${esc(t)}</a><span aria-hidden="true">›</span>`:`<span>${esc(t)}</span>`).join('')}
+function home(){
+  crumb([]);const V=visible().slice().sort((a,b)=>a.month-b.month||a.cls-b.cls||a.seat-b.seat),FV=V.filter(w=>STAR[w.id]&&isPub(w));
+  $('v-home').innerHTML=`<div class="hero"><div><div class="ey">GUANG FU ELEMENTARY · ART ARCHIVE</div><h2>每一屆六年級，<br>都在這裡留下作品</h2><p>依學年度、單元、班級整理的藝術課作品典藏。點進單元可以依班級或月份瀏覽，點開作品看完整內容，也能看見同一位同學在不同單元的成長。${T()?'':'這裡展出的是老師挑選公開的作品，姓名中間字已遮蔽。'}</p>
+${V.some(isPub)?'<p style="margin-top:14px"><button class="btn" type="button" id="playAll">▶ 播放展覽</button></p>':''}</div>
+<div class="mosaic">${FV.concat(V.filter(w=>!FV.includes(w))).slice(0,8).map(w=>`<div><img src="${esc(w.draw)}" alt="" loading="lazy"></div>`).join('')}</div></div>
+${FV.length?`<h3 class="sec">策展精選</h3><div class="feat">${FV.map(spec).join('')}</div>`:''}
+${A.years.map(y=>`<h3 class="sec">${esc(y.name)} · ${y.grade} 年級</h3><div class="drawers">${y.units.map(u=>{const L=V.filter(w=>w.year===y.id&&w.unit===u.id);const cs=new Set(L.map(w=>w.cls));
+return `<a class="drawer" href="#u-${y.id}-${u.id}"><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p><div class="meta"><span>${L.length} 件作品</span><span>${cs.size} / ${y.classes.length} 班</span></div></a>`}).join('')}
+${T()?'<div class="drawer soon"><h3>下一個單元</h3><p>把照片和名單放進桌面資料夾，請 Claude 加入，就會出現在這裡。</p></div>':''}</div>`).join('')}`;
+  if($('playAll'))$('playAll').onclick=()=>show(FV.concat(V.filter(w=>isPub(w)&&!FV.includes(w))),0);
+}
+function unit(y,u){
+  const U=unitOf(y,u),Y=yearOf(y);if(!U){location.hash='home';return}
+  crumb([[`${Y.name}`,'#home'],[U.name,'']]);
+  const V=visible().filter(w=>w.year===y&&w.unit===u);
+  const cs=new Set(V.map(w=>w.cls));
+  $('v-unit').innerHTML=`<div class="ey">${esc(Y.name)} · ${Y.grade} 年級</div><h2 style="font-size:clamp(30px,4.4vw,46px);margin:2px 0 14px">${esc(U.name)}</h2>
+${U.statement?`<section class="stmt" aria-label="策展說明"><div class="q"><div class="ey">策展說明</div>${U.statement.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+<dl class="facts"><dt>學年</dt><dd>${esc(U.period||Y.name)}</dd><dt>媒材</dt><dd>${esc(U.medium||'')}</dd><dt>形式</dt><dd>${esc(U.format||'')}</dd><dt>展出</dt><dd>${V.length} 件 · ${cs.size} 個班級</dd><dt>策展</dt><dd>${esc(A.credit||'')}</dd></dl></section>`:`<p style="margin:0 0 16px;color:var(--mute)">${esc(U.desc)}</p>`}
+${T()?`<div class="tbar"><a class="btn o" href="#g-${y}-${u}">成績總表</a><a class="btn o" href="#c-${y}-${u}">校對與待補</a><button class="btn o" type="button" id="pubAll">把目前篩選的作品全部公開</button><span class="save" id="pmsg"></span></div>`:''}
+<div class="bar"><div class="tabs" id="ct" role="group" aria-label="班級"></div><div class="vt" role="group" aria-label="排列方式"><button class="chip" type="button" id="vg" aria-pressed="${!hall}">作品格</button><button class="chip" type="button" id="vh" aria-pressed="${hall}">月曆展廳</button><button class="btn" type="button" id="play">▶ 播放</button></div></div>
+<div class="bar"><div class="tabs" id="mt" role="group" aria-label="月份"></div>
+<label class="field">搜尋<input id="q" type="search" placeholder="作品名稱、情緒…" autocomplete="off"></label>
+${T()?'<label class="field">狀態<select id="st"><option value="">全部</option><option value="off">未公開</option><option value="msg">文字待補</option><option value="note">需要確認</option><option value="ungraded">尚未評分</option></select></label>':''}
+<span class="count" id="cnt"></span></div><div class="grid" id="g"></div>`;
+  $('ct').innerHTML=[[0,'全部']].concat(Y.classes).map(([c,n])=>{const k=c?V.filter(w=>w.cls===c).length:V.length;return `<button class="chip" type="button" data-c="${c}" aria-pressed="${cls===c}" ${c&&!k?'disabled':''}>${c?'六'+n:n}<small>${k||(c?'尚未上傳':'')}</small></button>`}).join('');
+  $('mt').innerHTML=['全部',...Array.from({length:12},(_,i)=>i+1)].map((m,i)=>`<button class="chip" type="button" data-m="${i}" aria-pressed="${mon===i}">${i?m+' 月':m}</button>`).join('');
+  const draw=()=>{const q=$('q').value.trim(),st=$('st')?.value||'';
+    const L=V.filter(w=>(!cls||w.cls===cls)&&(!mon||w.month===mon)&&(!q||[w.title,w.emotion,w.sentence,(w.tags||[]).join(' '),nameOf(w)].join(' ').includes(q))&&
+      (!st||(st==='off'&&!isPub(w))||(st==='msg'&&(needMsg(w)||!w.title))||(st==='note'&&NOTES[w.id])||(st==='ungraded'&&!graded(w,G[w.id]))))
+      .sort((a,b)=>a.month-b.month||a.cls-b.cls||a.seat-b.seat);
+    $('cnt').textContent=`${L.length} 件`;cur=L;
+    if(!L.length){$('g').className='grid';$('g').innerHTML=`<div class="empty">${V.length?'沒有符合的作品':'這個單元還沒有公開的作品'}</div>`;return L}
+    if(hall){$('g').className='hall';$('g').innerHTML=Array.from({length:12},(_,i)=>i+1).filter(m=>L.some(w=>w.month===m)).map(m=>{const Lm=L.filter(w=>w.month===m);return `<section><div class="mh2"><b>${m}</b><span>${EN[m-1]} · 2027</span><small>${Lm.length} 件${HNOTE[m]?' · '+esc(HNOTE[m]):''}</small></div><div class="grid">${Lm.map(spec).join('')}</div></section>`}).join('')}
+    else{$('g').className='grid';$('g').innerHTML=L.map(spec).join('')}return L};
+  let cur=[];
+  draw();
+  $('ct').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cls=+b.dataset.c;$('ct').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  $('mt').onclick=e=>{const b=e.target.closest('button');if(!b)return;mon=+b.dataset.m;$('mt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  $('q').oninput=draw;if($('st'))$('st').onchange=draw;
+  $('vg').onclick=()=>{hall=false;$('vg').setAttribute('aria-pressed',true);$('vh').setAttribute('aria-pressed',false);draw()};
+  $('vh').onclick=()=>{hall=true;$('vh').setAttribute('aria-pressed',true);$('vg').setAttribute('aria-pressed',false);draw()};
+  $('play').onclick=()=>{const L=cur.filter(isPub);if(L.length)show(L,0);else $('cnt').textContent='沒有已公開的作品可以播放'};
+  if($('pubAll'))$('pubAll').onclick=async()=>{const L=draw().filter(w=>!isPub(w));if(!L.length){$('pmsg').textContent='目前篩選的作品都已公開';return}
+    $('pmsg').textContent='設定中…';for(const w of L)await setPub(w,true);$('pmsg').textContent=`已公開 ${L.length} 件`;draw()};
+}
+async function setPub(w,on,star){PUB[w.id]=on;if(star!==undefined)STAR[w.id]=star;if(!on)STAR[w.id]=false;if(db)try{await db.doc('pub/'+w.id).set({on,star:!!STAR[w.id],at:Date.now()})}catch(e){}}
+function work(id){
+  const w=W.find(x=>x.id===id);if(!w||(!T()&&!isPub(w))){$('v-work').innerHTML='<div class="empty">找不到這件作品，或它尚未公開。<br><a href="#home">回典藏首頁</a></div>';crumb([['作品','']]);return}
+  const U=unitOf(w.year,w.unit),Y=yearOf(w.year);crumb([[Y.name,'#home'],[U.name,`#u-${w.year}-${w.unit}`],[ttl(w),'']]);
+  const sib=visible().filter(x=>x.year===w.year&&x.unit===w.unit).sort((a,b)=>a.cls-b.cls||a.seat-b.seat),i=sib.indexOf(w);
+  const g=G[w.id]||{},others=visible().filter(x=>x.sid===w.sid&&x.id!==w.id).length;
+  $('v-work').innerHTML=`<div class="sheet"><div><div class="cards"><div><div class="cw">${front(w)}</div><div class="cap">正面</div></div><div><div class="cw">${back(w)}</div><div class="cap">背面</div></div></div></div>
+<aside class="side"><div><h2>${esc(ttl(w))}</h2><div style="color:var(--mute);font-size:14px">${clsName(w.year,w.cls)} ${w.seat} 號 · ${esc(nameOf(w))} · ${w.month} 月作品</div></div>
+<dl class="dl">${isTag(w)?`<dt>Hashtag</dt><dd>${esc(tagTxt(w))||'—'}</dd>${w.likes?`<dt>按讚數</dt><dd>${esc(w.likes)}</dd>`:''}`:`<dt>我的情緒</dt><dd>${esc(w.emotion)||'—'}</dd><dt>我像…</dt><dd>${esc(w.sentence)||'（留言待補）'}</dd>`}${w.friend?`<dt>好友留言</dt><dd>${esc(w.friend)}</dd>`:''}</dl>
+<div class="lab"><div class="acc">典藏編號 ${acc(w)}</div><div class="lt">${STAR[w.id]&&isPub(w)?'<span class="star">★ </span>':''}${esc(ttl(w))}</div>
+<dl><dt>作者</dt><dd>${clsName(w.year,w.cls)} ${esc(nameOf(w))}</dd><dt>年代</dt><dd>${esc(U.period||Y.name)}</dd><dt>單元</dt><dd>${esc(U.name)}</dd><dt>媒材</dt><dd>${esc(U.medium||MED)}</dd><dt>月份</dt><dd>2027 年 ${w.month} 月（${EN[w.month-1]}）</dd></dl></div>
+<a class="btn o" href="#p-${esc(w.sid)}">看 ${esc(nameOf(w))} 的個人作品集${others?`（另有 ${others} 件）`:''}</a>
+${T()?`<div class="tz"><h3>老師專區 · 只有你看得到</h3>
+<div class="tog"><span>展覽模式${isPub(w)?'<b style="color:var(--leaf)">已公開</b>':'未公開'}</span><button class="btn ${isPub(w)?'o':''}" type="button" id="pb">${isPub(w)?'取消公開':'設為公開'}</button></div>
+<div class="tog"><span>策展精選${STAR[w.id]?' <b class="star">★ 已選入</b>':''}<br><small style="color:var(--mute)">選入後會同時公開，並放在首頁</small></span><button class="btn o" type="button" id="sb">${STAR[w.id]?'移出精選':'選入精選'}</button></div>
+${NOTES[w.id]?`<div class="note">需要確認：${esc(NOTES[w.id])}</div>`:''}
+<div id="rub">${rub(w).map(([k,l])=>`<div class="rr"><span>${l}</span><div class="dots" role="group" aria-label="${l}">${[1,2,3,4,5].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${+g[k]===v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="total"><span>總分</span><b id="tot">${total(w,g)}</b><span>/ ${rub(w).length*5}</span></div>
+<label>評語<textarea id="cm" placeholder="教學紀錄或給學生的回饋">${esc(g.comment||'')}</textarea></label>
+<div class="save" id="sv">${db?'自動儲存，只有你看得到。':'目前連不到儲存空間，分數不會保存。'}</div></div>`:''}
+<div class="pn">${i>0?`<a class="btn o" href="#w-${esc(sib[i-1].id)}">← 上一件</a>`:''}${i<sib.length-1?`<a class="btn o" href="#w-${esc(sib[i+1].id)}">下一件 →</a>`:''}</div></aside></div>`;
+  if(!T())return;
+  $('pb').onclick=async()=>{await setPub(w,!isPub(w));work(id)};
+  $('sb').onclick=async()=>{const s=!STAR[w.id];await setPub(w,s?true:isPub(w),s);work(id)};
+  $('rub').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=G[w.id]||{},v=+b.dataset.v,n={...c,[b.dataset.k]:+c[b.dataset.k]===v?0:v};G[w.id]=n;
+    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===n[b.dataset.k]));$('tot').textContent=total(w,n);save(w)};
+  $('cm').oninput=e=>{G[w.id]={...(G[w.id]||{}),comment:e.target.value};save(w)};
+}
+let SS=null;
+function show(L,i){
+  if(SS)SS.close();const el=document.createElement('div');el.className='ss';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','播放展覽');
+  let k=i,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=0,raf=0;const D=7000;
+  const paint=()=>{const w=L[k],U=unitOf(w.year,w.unit);el.querySelector('.st').innerHTML=`<div class="art"><img src="${esc(w.draw)}" alt="${esc(ttl(w))}"></div>
+<div class="cap2"><div class="m1">${w.month} / 12 · ${EN[w.month-1]} 2027</div><h3>${esc(ttl(w))}</h3><p>${clsName(w.year,w.cls)} ${esc(w.nm)} · ${esc(U?.name||'')}</p>${tagTxt(w)?`<p style="margin-top:6px">${esc(tagTxt(w))}</p>`:''}${w.sentence?`<p class="sn">「${esc(w.sentence)}」</p>`:''}</div>`;
+    el.querySelector('#sn').textContent=`${k+1} / ${L.length}`;el.querySelector('#sp').textContent=run?'❚❚ 暫停':'▶ 播放';t0=performance.now();
+    const nx=L[(k+1)%L.length];if(nx){const im=new Image();im.src=nx.draw}};
+  const go=d=>{k=(k+d+L.length)%L.length;paint()};
+  const tick=t=>{const p=Math.min(1,(t-t0)/D);el.querySelector('.pg i').style.width=(run?p*100:0)+'%';if(run&&p>=1)go(1);raf=requestAnimationFrame(tick)};
+  el.innerHTML=`<div class="st"></div><div class="ctl"><button type="button" id="sl" aria-label="上一件">←</button><button type="button" id="sp"></button><span id="sn"></span><button type="button" id="sr" aria-label="下一件">→</button><button type="button" id="sf">全螢幕</button><button type="button" id="sx">結束播放</button><div class="pg"><i></i></div></div>`;
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  const key=e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();run=!run;paint()}else if(e.key==='Escape')SS.close()};
+  el.querySelector('#sl').onclick=()=>go(-1);el.querySelector('#sr').onclick=()=>go(1);
+  el.querySelector('#sp').onclick=()=>{run=!run;paint()};
+  el.querySelector('#sf').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(e){}};
+  el.querySelector('#sx').onclick=()=>SS.close();
+  addEventListener('keydown',key);
+  SS={close(){cancelAnimationFrame(raf);removeEventListener('keydown',key);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}el.remove();document.body.style.overflow='';SS=null}};
+  paint();el.querySelector('#sp').focus();raf=requestAnimationFrame(tick);
+}
+function save(w){if(!db)return;clearTimeout(saveT[w.id]);$('sv').textContent='儲存中…';
+  saveT[w.id]=setTimeout(async()=>{const g=G[w.id],d={comment:g.comment||'',at:Date.now()};rub(w).forEach(([k])=>d[k]=+g[k]||0);
+    try{await db.doc('grades/'+w.id).set(d);if($('sv'))$('sv').textContent='已儲存'}catch(e){if($('sv'))$('sv').textContent='儲存失敗，請稍後再試'}delete saveT[w.id]},600)}
+function person(sid){
+  const L=visible().filter(w=>w.sid===sid);if(!L.length){$('v-person').innerHTML='<div class="empty">沒有可以顯示的作品。<br><a href="#home">回典藏首頁</a></div>';crumb([['個人作品集','']]);return}
+  const w0=L[0];crumb([[`${nameOf(w0)} 的作品集`,'']]);
+  $('v-person').innerHTML=`<h2 style="font-size:clamp(28px,4vw,40px);margin:6px 0 4px">${esc(nameOf(w0))} 的作品集</h2><p style="color:var(--mute);margin:0 0 18px">共 ${L.length} 件 · 依學年度與單元排列</p>
+<div class="port">${A.years.map(y=>{const Ly=L.filter(w=>w.year===y.id);return Ly.length?`<section><h3 class="yr">${esc(y.name)} · ${clsName(y.id,Ly[0].cls)}</h3><div class="grid" style="margin-top:10px">${Ly.map(w=>spec(w).replace('<div class="t',`<div class="m">${esc(unitOf(w.year,w.unit).name)}</div><div class="t`)).join('')}</div></section>`:''}).join('')}</div>`;
+}
+function table(kind,y,u){
+  if(!T()){location.hash='home';return}
+  const U=unitOf(y,u),Y=yearOf(y);const L=W.filter(w=>w.year===y&&w.unit===u).sort((a,b)=>a.cls-b.cls||a.seat-b.seat);
+  crumb([[Y.name,'#home'],[U.name,`#u-${y}-${u}`],[kind==='g'?'成績總表':'校對與待補','']]);
+  if(kind==='c'){$('v-table').innerHTML=`<p style="margin:0 0 14px;color:var(--mute)">從學習單照片辨認出的文字。要修正的地方告訴 Claude 就好；「需要確認」是看不清楚或可能是筆誤的字。</p>
+<table class="stack"><thead><tr><th>班級</th><th>座號</th><th>姓名</th><th>月</th><th>作品名稱</th><th>情緒／Hashtag</th><th>我像…</th><th>需要確認</th></tr></thead><tbody>${L.map(w=>`<tr><td>${clsName(y,w.cls)}</td><td>${w.seat}</td><td><a href="#w-${esc(w.id)}">${esc(nameOf(w))}</a></td><td>${w.month}</td><td class="hw">${esc(w.title)}</td><td class="hw">${esc(isTag(w)?tagTxt(w):w.emotion)}</td><td class="hw">${isTag(w)?'<span style="color:var(--mute)">（此版學習單無此欄）</span>':esc(w.sentence)||'<span style="color:var(--warn)">留言待補</span>'}</td><td>${esc(NOTES[w.id]||'')}</td></tr>`).join('')}</tbody></table>`;return}
+  const R=U.rubric,rows=[['班級','座號','姓名','作品名稱',...R.map(r=>r[1]),'總分','評語'],...L.map(w=>{const g=G[w.id]||{};return[clsName(y,w.cls),w.seat,nameOf(w),w.title,...R.map(([k])=>g[k]||''),graded(w,g)?total(w,g):'',g.comment||'']})];
+  $('v-table').innerHTML=`<div class="tbar"><button class="btn" id="exp" type="button">下載成績 CSV</button><button class="btn o" id="cpy" type="button">複製成績表</button><span class="save" id="gmsg"></span></div>
+<div class="scroll"><table><thead><tr>${rows[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((r,i)=>`<tr>${r.map((v,j)=>j===2?`<td><a href="#w-${esc(L[i].id)}">${esc(v)}</a></td>`:`<td class="${j>3&&j<r.length-1?'n':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const csv='﻿'+rows.map(r=>r.map(v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v).join(',')).join('\n');
+  $('exp').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:`${Y.name}_${U.name}_成績.csv`,data:csv});$('gmsg').textContent='已下載'}catch(e){$('gmsg').textContent='無法下載，請改用「複製成績表」'}};
+  $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));$('gmsg').textContent='已複製，可貼到 Excel 或 Google 試算表'}catch(e){$('gmsg').textContent='瀏覽器不允許複製'}};
+}
+function route(){
+  if(!A)return;const h=location.hash.slice(1)||'home';let v='home';
+  ['home','unit','work','person','table'].forEach(x=>$('v-'+x).hidden=true);
+  let m;
+  if((m=h.match(/^u-(\w+)-(\w+)$/))){v='unit';unit(m[1],m[2])}
+  else if(h.startsWith('w-')){v='work';work(h.slice(2))}
+  else if(h.startsWith('p-')){v='person';person(h.slice(2))}
+  else if((m=h.match(/^([gc])-(\w+)-(\w+)$/))){v='table';table(m[1],m[2],m[3])}
+  else home();
+  $('v-'+v).hidden=false;
+  $('who').textContent='線上展覽';$('who').className='pill'+(T()?' t':'');
+  $('pre').hidden=!isT;$('pre').textContent=preview?'回到老師模式':'以展覽模式預覽';
+}
+$('pre').onclick=()=>{preview=!preview;route()};
+addEventListener('hashchange',()=>{if(SS)SS.close();route();scrollTo(0,0)});
+fetch('archive.json').then(r=>r.json()).then(d=>{A=d;W=d.works;W.forEach(w=>{PUB[w.id]=true;if(w.star)STAR[w.id]=true});route()}).catch(()=>{$('v-home').hidden=false;$('v-home').innerHTML='<div class="empty">典藏資料載入失敗，請重新整理</div>'});
+
+}
+</script>
+</body>
+</html>
