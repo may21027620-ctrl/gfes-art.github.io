@@ -285,7 +285,7 @@ function unit(y,u){
   $('v-unit').innerHTML=`<div class="ey">${esc(Y.name)} · ${Y.grade} 年級</div><h2 style="font-size:clamp(30px,4.4vw,46px);margin:2px 0 14px">${esc(U.name)}</h2>
 ${U.statement?`<section class="stmt" aria-label="策展說明"><div class="q"><div class="ey">策展說明</div>${U.statement.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
 <dl class="facts"><dt>學年</dt><dd>${esc(U.period||Y.name)}</dd><dt>媒材</dt><dd>${esc(U.medium||'')}</dd><dt>形式</dt><dd>${esc(U.format||'')}</dd><dt>展出</dt><dd>${V.length} 件 · ${cs.size} 個班級</dd><dt>策展</dt><dd>${esc(A.credit||'')}</dd></dl></section>`:`<p style="margin:0 0 16px;color:var(--mute)">${esc(U.desc)}</p>`}
-${T()?`<div class="tbar"><a class="btn o" href="#g-${y}-${u}">成績總表</a><a class="btn o" href="#c-${y}-${u}">校對與待補</a><button class="btn o" type="button" id="pubAll">把目前篩選的作品全部公開</button><span class="save" id="pmsg"></span></div>`:''}
+${T()?`<div class="tbar"><a class="btn o" href="#g-${y}-${u}">成績總表</a><a class="btn o" href="#c-${y}-${u}">校對與待補</a><button class="btn" type="button" id="pubAll">全部公開</button><button class="btn o" type="button" id="unpubAll">全部不公開</button><span class="save" id="pmsg">套用到目前畫面上的作品（可先選班級或月份）</span></div>`:''}
 <div class="bar"><div class="tabs" id="ct" role="group" aria-label="班級"></div><div class="vt" role="group" aria-label="排列方式"><button class="chip" type="button" id="vg" aria-pressed="${!hall}">作品格</button><button class="chip" type="button" id="vh" aria-pressed="${hall}">月曆展廳</button><button class="btn" type="button" id="play">▶ 播放</button></div></div>
 <div class="bar"><div class="tabs" id="mt" role="group" aria-label="月份"></div>
 <label class="field">搜尋<input id="q" type="search" placeholder="作品名稱、情緒…" autocomplete="off"></label>
@@ -309,8 +309,12 @@ ${T()?'<label class="field">狀態<select id="st"><option value="">全部</optio
   $('vg').onclick=()=>{hall=false;$('vg').setAttribute('aria-pressed',true);$('vh').setAttribute('aria-pressed',false);draw()};
   $('vh').onclick=()=>{hall=true;$('vh').setAttribute('aria-pressed',true);$('vg').setAttribute('aria-pressed',false);draw()};
   $('play').onclick=()=>{const L=cur.filter(isPub);if(L.length)show(L,0);else $('cnt').textContent='沒有已公開的作品可以播放'};
-  if($('pubAll'))$('pubAll').onclick=async()=>{const L=draw().filter(w=>!isPub(w));if(!L.length){$('pmsg').textContent='目前篩選的作品都已公開';return}
-    $('pmsg').textContent='設定中…';for(const w of L)await setPub(w,true);$('pmsg').textContent=`已公開 ${L.length} 件`;draw()};
+  const bulk=(id,on)=>{const b=$(id);if(!b)return;let armed=0;b.onclick=async()=>{const L=draw().filter(w=>isPub(w)!==on);
+      if(!L.length){$('pmsg').textContent=on?'目前畫面上的作品都已公開':'目前畫面上的作品都已不公開';return}
+      if(!armed){armed=1;b.textContent=`確定${on?'公開':'不公開'} ${L.length} 件？再按一次`;setTimeout(()=>{if(armed){armed=0;b.textContent=on?'全部公開':'全部不公開'}},4000);return}
+      armed=0;b.disabled=true;$('pmsg').textContent='設定中…';let k=0;for(const w of L){await setPub(w,on);k++;if(k%5==0)$('pmsg').textContent=`設定中… ${k} / ${L.length}`}
+      b.disabled=false;b.textContent=on?'全部公開':'全部不公開';$('pmsg').textContent=`已${on?'公開':'設為不公開'} ${L.length} 件`;draw()}};
+  bulk('pubAll',true);bulk('unpubAll',false);
 }
 async function setPub(w,on,star){PUB[w.id]=on;if(star!==undefined)STAR[w.id]=star;if(!on)STAR[w.id]=false;if(db)try{await db.doc('pub/'+w.id).set({on,star:!!STAR[w.id],at:Date.now()})}catch(e){}}
 function work(id){
